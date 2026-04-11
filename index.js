@@ -25,7 +25,7 @@ app.use(
     cors({
         origin: [
       "https://timelessaesthetics.in",
-      "https://www.timelessaesthetics.in"
+      "https://www.timelessaesthetics.in",
             process.env.FRONTEND_URL
         ],
         credentials: true
