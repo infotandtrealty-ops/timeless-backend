@@ -24,9 +24,8 @@ app.set("trust proxy", 1);
 app.use(
     cors({
         origin: [
-            "https://www.timelessaesthetics.in",
-            "http://localhost:5137",
-            "http://localhost:5173",
+      "https://timelessaesthetics.in",
+      "https://www.timelessaesthetics.in"
             process.env.FRONTEND_URL
         ],
         credentials: true
