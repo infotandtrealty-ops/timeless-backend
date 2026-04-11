@@ -24,8 +24,7 @@ app.set("trust proxy", 1);
 app.use(
     cors({
         origin: [
-            "https://www.timelessaestheticss.com",
-            "https://new-website-frontend-alpha.vercel.app",
+            "https://www.timelessaesthetics.in",
             "http://localhost:5137",
             "http://localhost:5173",
             process.env.FRONTEND_URL
