@@ -20,36 +20,18 @@ const port = process.env.PORT || 8000;
 
 // Required in production for secure cookies
 app.set("trust proxy", 1);
-// ✅ Allowed origins
-const allowedOrigins = [
-    "https://timelessaesthetics.in",
-    "https://www.timelessaesthetics.in",
-    process.env.FRONTEND_URL
-  ];
-  
-  // ✅ CORS middleware (BEST VERSION)
-  app.use(
-    cors({
-      origin: (origin, callback) => {
-        // allow requests with no origin (Postman, mobile apps)
-        if (!origin) return callback(null, true);
-  
-        if (allowedOrigins.includes(origin)) {
-          return callback(null, true);
-        }
-  
-        return callback(new Error("CORS not allowed: " + origin));
-      },
-      credentials: true,
-      methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-      allowedHeaders: ["Content-Type", "Authorization"]
-    })
-  );
-  
-  // ✅ IMPORTANT: Handle preflight requests
-  app.options("*", cors());
 
-  
+app.use(
+    cors({
+        origin: [
+            "https://timelessaesthetics.in",
+            "https://www.timelessaesthetics.in",
+            process.env.FRONTEND_URL
+        ],
+        credentials: true
+    })
+);
+
 app.use(express.json());
 app.use(cookieParser());
 
